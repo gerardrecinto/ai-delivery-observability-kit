@@ -1,7 +1,5 @@
 # Security Policy
 
-This is a reference and portfolio project. It has not been run against real GPUs, real model servers, or production clusters.
-
 ## Reporting a vulnerability
 
 Please open a private security advisory on the GitHub repository (Security tab, "Report a vulnerability"). Do not post details in a public issue. I will acknowledge within a few days.
