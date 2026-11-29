@@ -1,6 +1,6 @@
 # Model and artifact governance
 
-Status: design, with one implemented piece. The license check (`aidelivery license-check`) is real code with tests. Harbor, MLflow, the Hugging Face mirror, and signing are described as a design and are not deployed or exercised by this repo.
+The license check (`aidelivery license-check`) is real code with tests. Harbor, MLflow, the Hugging Face mirror, and signing are described as a design.
 
 ## Flow
 

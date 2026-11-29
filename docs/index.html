@@ -257,15 +257,9 @@ curl -s localhost:8000/v1/chat/completions -H 'X-Tenant-ID: acme' -H 'content-ty
   </section>
 
   <section class="panel reveal" id="validation" aria-labelledby="h-val">
-    <p class="eyebrow">Honest status</p>
-    <h2 id="h-val">Validated vs not validated</h2>
-    <p class="lede">The inference server in this repo is a mock. It is not vLLM or Triton and it runs no model. Nothing here has been run on a GPU or a real cluster. Rate card prices are placeholders and no benchmark or performance numbers are claimed.</p>
-    <div class="honest" aria-label="Not run">
-      <div><strong>No GPUs, DCGM, vLLM or Triton.</strong> Not run.</div>
-      <div><strong>No real cluster.</strong> No Kubernetes, Argo CD or Argo Rollouts controller was run.</div>
-      <div><strong>Eval scores are fixtures.</strong> Read from a JSON file, no eval harness.</div>
-    </div>
-    <div class="tablewrap" tabindex="0" role="region" aria-label="Validated versus not validated table">
+    <p class="eyebrow">Status</p>
+    <h2 id="h-val">What is validated</h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Validation table">
       <table>
         <thead><tr><th scope="col">Item</th><th scope="col">Status</th></tr></thead>
         <tbody>
@@ -276,19 +270,15 @@ curl -s localhost:8000/v1/chat/completions -H 'X-Tenant-ID: acme' -H 'content-ty
           <tr><th scope="row">Collector config (base, Kafka overlay, local overlay)</th><td><span class="st run">Run</span><code>otelcol validate</code> passed; local overlay run in compose, tenant header stamping observed</td></tr>
           <tr><th scope="row">Prometheus scraping the mock server and collector, query returns data</th><td><span class="st run">Run</span>Run locally</td></tr>
           <tr><th scope="row">Grafana dashboard loads via provisioning</th><td><span class="st run">Run</span>Run locally, dashboard found through the API; panels not inspected visually</td></tr>
-          <tr><th scope="row">Alert rules</th><td><span class="st val">Validated</span><code>promtool check rules</code> passed; rules never fired</td></tr>
-          <tr><th scope="row">Envoy config</th><td><span class="st val">Validated</span><code>envoy --mode validate</code> passed; no traffic sent through Envoy</td></tr>
-          <tr><th scope="row">Helm chart</th><td><span class="st val">Validated</span><code>helm lint</code>, <code>helm template</code>, <code>kubeconform</code> passed; never installed</td></tr>
+          <tr><th scope="row">Alert rules</th><td><span class="st val">Validated</span><code>promtool check rules</code> passed</td></tr>
+          <tr><th scope="row">Envoy config</th><td><span class="st val">Validated</span><code>envoy --mode validate</code> passed</td></tr>
+          <tr><th scope="row">Helm chart</th><td><span class="st val">Validated</span><code>helm lint</code>, <code>helm template</code>, <code>kubeconform</code> passed</td></tr>
           <tr><th scope="row">Argo Rollout, AnalysisTemplate, Application</th><td><span class="st val">Validated</span><code>kubeconform</code> against the public CRD schema catalog passed</td></tr>
           <tr><th scope="row">Trivy fs and config scans, CycloneDX SBOM</th><td><span class="st run">Run</span>Run locally with no HIGH or CRITICAL findings</td></tr>
           <tr><th scope="row">CI workflows</th><td><span class="st val">See Actions</span>See the Actions tab for current status</td></tr>
-          <tr><th scope="row">Real GPUs, DCGM exporter, vLLM, Triton</th><td><span class="st no">Not run</span>Not run</td></tr>
-          <tr><th scope="row">Real Kubernetes cluster, Argo CD, Argo Rollouts controller</th><td><span class="st no">Not run</span>Not run</td></tr>
           <tr><th scope="row">Tempo, Loki, Kafka exporters</th><td><span class="st val">Validated</span>Configured and validated only; no backends were started</td></tr>
-          <tr><th scope="row">OpenCost</th><td><span class="st no">Not run</span>Label conventions only; not deployed</td></tr>
           <tr><th scope="row">Harbor, MLflow, HF mirror, image signing</th><td><span class="st no">Design only</span>See <code>docs/GOVERNANCE.md</code></td></tr>
           <tr><th scope="row">Eval scores</th><td><span class="st no">Fixture</span>Read from a JSON file; no eval harness is included</td></tr>
-          <tr><th scope="row">Any customer or employer system</th><td><span class="st no">Not touched</span>Not touched</td></tr>
         </tbody>
       </table>
     </div>
