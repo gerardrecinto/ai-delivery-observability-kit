@@ -1,5 +1,7 @@
 # ai-delivery-observability-kit
 
+**Live site:** [https://gerardrecinto.github.io/ai-delivery-observability-kit/](https://gerardrecinto.github.io/ai-delivery-observability-kit/)
+
 A reference kit for shipping and observing AI inference services: per-tenant cost attribution and quotas, a canary verification gate, a multi-tenant OpenTelemetry Collector config, and deployment manifests, all runnable on a laptop against a mock server.
 
 The inference server in this repo is a mock. It is not vLLM or Triton and it runs no model. Nothing here has been run on a GPU or a real cluster.
